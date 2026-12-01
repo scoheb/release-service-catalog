@@ -219,7 +219,7 @@ spec:
           value: "$(results.latest_advisory_internal_url.path)"
       command: ["python3", "-m", "filter_already_released_advisory_rpms"]
     - name: guard-signed-rpms
-      image: quay.io/redhat-user-workloads-stage/konflux-release-service-tenant/release-service-utils@sha256:0cfd1511e161dd9ea07e0a3bfa7b5a69a049afd444b2b91f389a92f6c3abe4c8
+      image: quay.io/redhat-user-workloads-stage/konflux-release-service-tenant/release-service-utils@sha256:7653bf125ace5f605ecd4b5b56712808a2193b4629ea0efc831dc2cf9cbd11d7
       computeResources:
         limits:
           memory: 256Mi
