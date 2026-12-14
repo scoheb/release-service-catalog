@@ -17,8 +17,8 @@ spec:
     - Triggers an internal task via InternalRequest to check advisories
     - Validates Pulp digests for RPMs in advisories (rebuild detection)
     - Keeps all RPMs for each component with at least one RPM missing from advisories
-    - When signedPulpDomain is set, stops before signing if any retained RPM is already in signed Pulp
-      (including partial releases, which need a separate resume path)
+    - When signedPulpDomain is set, resumes RPMs already in signed Pulp only when the exact
+      unsigned RPM set and signing alias have a validated signed artifact checkpoint
     - Removes components with an empty `.rpmsToPublish` list
     - Overwrites the snapshot file in-place
   params:
@@ -37,8 +37,8 @@ spec:
     - name: signedPulpDomain
       type: string
       description: >-
-        When set, stop if an RPM in a component needing an advisory already exists in this signed Pulp domain.
-        Check both published and latest repository versions before a new release attempt can re-sign the RPM
+        When set, require a matching signed artifact for RPMs already in this signed Pulp domain.
+        Check both published and latest repository versions before allowing a release retry
       default: ""
     - name: PULP_SECRET_NAME
       type: string
