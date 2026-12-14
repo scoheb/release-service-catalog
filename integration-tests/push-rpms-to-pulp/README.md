@@ -29,8 +29,8 @@ exits before creating an advisory. Keep that branch separate from the production
 
 ## Partial signed Pulp push and retry
 
-Set `RPM_SIGNED_PUSH_RETRY_TEST=true` and `RPM_SIGNED_PUSH_FAILURE_GIT_REVISION` to the catalog
-fixture revision with inline fault injection in the signed Pulp Task. Set
+Set `RPM_SIGNED_PUSH_RETRY_TEST=true` and `RPM_SIGNED_PUSH_FAILURE_GIT_REVISION` to this catalog
+fixture revision, which runs an inline fault injection script in the signed Pulp Task. Set
 `RELEASE_CATALOG_GIT_REVISION` to the fixed catalog revision. These flags are exclusive with
 `RPM_ADVISORY_RETRY_TEST`.
 
@@ -42,8 +42,12 @@ revision and checks that signing reuses the same OCI artifact, the pending repos
 and the advisory succeeds. The Pulp queries read credentials from the suite's managed Secret
 without printing them.
 
-The fault injection is defined only on the catalog test fixture branch. The normal catalog
+The fault injection is defined only in this catalog test fixture branch. The normal catalog
 branch continues to invoke the production RPM push.
+
+The separate `utils/pulp_unpublished_rebuild.py` probe tests published and unpublished RPM
+digest conflicts against a live Pulp server. It is not invoked by `run-test.sh`; see the
+instructions in `utils/README.md` to run it manually.
 
 ## Test-Specific Dependencies
 
