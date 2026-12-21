@@ -193,7 +193,7 @@ spec:
         - name: sourceDataArtifact
           value: $(params.sourceDataArtifact)
     - name: push-rpms-to-pulp
-      image: quay.io/redhat-user-workloads-stage/konflux-release-service-tenant/release-service-utils@sha256:be5448ca1ee7c1526f143c77fc7b25a6db7e10f104a13348dcbc7154eb864d34
+      image: quay.io/redhat-user-workloads-stage/konflux-release-service-tenant/release-service-utils@sha256:a8db55c83ec2ecb970b6e10813fb77b19d8907e8ab2587eaa1c2a283adb408b6
       computeResources:
         limits:
           memory: 4Gi
